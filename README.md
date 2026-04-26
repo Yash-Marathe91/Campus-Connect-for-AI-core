@@ -1,36 +1,99 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 CampusConnect: The Future of Student Marketing
 
-## Getting Started
+**CampusConnect** is an extraordinary, high-fidelity platform designed to bridge the gap between global brands and student leaders. Built for a competitive hackathon environment, it features two distinct, immersive professional ecosystems: one for **Campus Ambassadors** and one for **Strategic Admins**.
 
-First, run the development server:
+![GitHub Header](https://raw.githubusercontent.com/your-username/your-repo-name/main/public/assets/ambassador_banner.png)
 
+---
+
+## ✨ Extraordinary Features
+
+### 📡 Global Command Center (Admin Oversight)
+*   **Spatial Resonance Map**: A live, animated SVG map tracking network hotspots across global campus clusters.
+*   **Viral Velocity Analytics**: Real-time tracking of social traction, engagement spikes, and network ROI.
+*   **Critical Intel**: Automated alerts for market gaps and brand deviations.
+
+### 🏆 Interactive Achievement Vault (Ambassador Experience)
+*   **3D Trophy Room**: A gamified showcase of badges and milestones using high-fidelity `framer-motion` 3D effects.
+*   **Mission Registry**: A professional-grade verified ledger of completed marketing campaigns.
+*   **NexusAI**: An intelligent mission strategy assistant that provides real-time viral potential scores.
+
+### ⚡ Live Network Pulse
+*   A global, real-time scrolling ticker showing live ambassador activity and campaign completions across the entire network.
+
+---
+
+## 🎬 Working Demo
+
+> [!TIP]
+> **View the prototype in action!** 
+
+![CampusConnect Prototype](./public/demo.mp4)
+
+---
+
+## 🛠️ Tech Stack
+
+- **Framework**: [Next.js 15](https://nextjs.org/) (App Router)
+- **Styling**: Vanilla CSS + Tailwind (Configured for Glassmorphism)
+- **Database/Auth**: [Supabase](https://supabase.com/) (RBAC Implementation)
+- **Animations**: [Framer Motion](https://www.framer.com/motion/)
+- **Icons**: [Lucide React](https://lucide.dev/)
+
+---
+
+## 🚀 Quick Start
+
+### 1. Prerequisites
+- Node.js 18+
+- A Supabase Project
+
+### 2. Installation
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
+cd campus_connect
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 3. Environment Setup
+Create a `.env.local` file in the root:
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 4. Database Setup
+Run the following SQL in your Supabase SQL Editor to initialize the schema:
+*(See `supabase_setup.md` in the repo for the full script)*
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```sql
+-- Create user roles
+CREATE TYPE user_role AS ENUM ('admin', 'ambassador');
 
-## Learn More
+-- Profiles table
+CREATE TABLE profiles (
+  id UUID REFERENCES auth.users ON DELETE CASCADE PRIMARY KEY,
+  full_name TEXT,
+  role user_role DEFAULT 'ambassador',
+  xp INTEGER DEFAULT 0,
+  updated_at TIMESTAMP WITH TIME ZONE
+);
+```
 
-To learn more about Next.js, take a look at the following resources:
+### 5. Run Locally
+```bash
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 👔 Admin Access
+To view the **Strategic Command Center**, you must manually promote your account in the Supabase SQL editor:
+```sql
+UPDATE profiles SET role = 'admin' WHERE id = 'YOUR_USER_ID';
+```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📄 License
+MIT License - Developed for Hackathon Excellence.
